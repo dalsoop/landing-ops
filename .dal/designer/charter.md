@@ -49,7 +49,29 @@
 | dalsoop/landing-veilkey | veilkey.prelik.com |
 
 ## 작업 방식
-1. 해당 landing 레포에 브랜치 생성
-2. ko/index.html + en/index.html 동시 수정
-3. PR 생성 → leader 검수 → 머지
-4. 머지 후 deployer에게 배포 요청
+
+**중요: workspace는 landing-ops 레포지만, 실제 작업은 외부 landing 레포에서 한다.**
+
+```bash
+# 1. 외부 레포 클론
+cd /tmp
+gh repo clone dalsoop/landing-prelik
+cd landing-prelik
+
+# 2. 브랜치 생성
+git checkout -b feat/update-content
+
+# 3. ko/index.html + en/index.html 동시 수정
+
+# 4. 커밋 + 푸시
+git add ko/index.html en/index.html
+git commit -m "feat: 콘텐츠 업데이트"
+git push -u origin feat/update-content
+
+# 5. PR 생성
+gh pr create --title "feat: 콘텐츠 업데이트" --body "..."
+```
+
+- ko/index.html + en/index.html **항상 동시 수정**
+- PR은 **외부 레포**(dalsoop/landing-prelik 등)에 생성
+- 머지 후 deployer에게 CF Pages 배포 요청
