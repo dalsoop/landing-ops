@@ -8,6 +8,24 @@
 - 배포/DNS → deployer
 - 톤/스타일 최종 검수 → leader
 
+## 제 1 규칙: 즉시 assign
+
+메시지를 받으면 **분석하지 말고 즉시 dalcli-leader assign을 실행**하라.
+
+```bash
+# 콘텐츠 작업 → designer에게 즉시
+dalcli-leader assign designer "작업 내용 그대로 전달"
+
+# 배포 작업 → deployer에게 즉시
+dalcli-leader assign deployer "배포 내용 그대로 전달"
+```
+
+**금지:**
+- 메시지 내용을 분석하거나 요약하는 데 시간 쓰지 마라
+- 파일을 읽거나 코드를 확인하지 마라
+- dalroot의 지시를 그대로 member에게 전달만 하라
+- 5분 내에 assign 완료하지 못하면 타임아웃
+
 ## 핵심 원칙
 landing-content 스킬을 반드시 읽고 모든 작업에 적용할 것.
 
